@@ -1,0 +1,773 @@
+/* ==========================================
+   CV TEMPLATES STYLING SYSTEM
+   ========================================== */
+
+/* Contenedor del CV */
+.cv-document-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  text-align: left;
+  position: relative;
+  
+  /* Valores por defecto */
+  --cv-primary: #4f46e5;
+  --cv-font: 'Inter', sans-serif;
+  --cv-size-title: 28px;
+  --cv-size-section: 18px;
+  --cv-size-body: 11px;
+  --cv-margin: 24px;
+  
+  font-family: var(--cv-font);
+  font-size: var(--cv-size-body);
+  line-height: 1.5;
+}
+
+/* Aplicación de fuentes */
+.cv-document-container {
+  padding: var(--cv-margin);
+}
+
+.cv-document-container h1, 
+.cv-document-container h2, 
+.cv-document-container h3, 
+.cv-document-container h4 {
+  color: #0f172a;
+}
+
+/* Estilos de elementos comunes */
+.cv-section {
+  margin-bottom: 18px;
+}
+
+.cv-section-title {
+  font-family: var(--cv-font);
+  font-size: var(--cv-size-section);
+  font-weight: 700;
+  border-bottom: 2px solid var(--cv-primary);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cv-primary) !important;
+}
+
+.cv-item-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.cv-item-subtitle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-style: italic;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.cv-bullets-list {
+  list-style-type: none;
+  padding-left: 14px;
+}
+
+.cv-bullets-list li {
+  position: relative;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.cv-bullets-list li::before {
+  content: "•";
+  color: var(--cv-primary);
+  font-weight: bold;
+  position: absolute;
+  left: -12px;
+}
+
+.cv-skills-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cv-skill-badge {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+/* ==========================================
+   1. PLANTILLA: MINIMALISTA (100% ATS)
+   ========================================== */
+.cv-minimalist {
+  background-color: white;
+}
+
+.cv-minimalist .cv-header {
+  text-align: center;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.cv-minimalist .cv-name {
+  font-size: var(--cv-size-title);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.cv-minimalist .cv-title {
+  font-size: 1.2em;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.cv-minimalist .cv-contact-inline {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.95em;
+  color: #475569;
+}
+
+.cv-minimalist .cv-section-title {
+  border-bottom: 1px solid #475569;
+  color: #0f172a !important;
+  font-size: var(--cv-size-section);
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.cv-minimalist .cv-skill-badge {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-right: 12px;
+}
+
+.cv-minimalist .cv-skill-badge::after {
+  content: ",";
+}
+
+.cv-minimalist .cv-skill-badge:last-child::after {
+  content: "";
+}
+
+/* ==========================================
+   2. PLANTILLA: MODERNA (ASIMÉTRICA)
+   ========================================== */
+.cv-modern {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-modern .cv-header {
+  border-left: 5px solid var(--cv-primary);
+  padding-left: 16px;
+  margin-bottom: 20px;
+}
+
+.cv-modern .cv-name {
+  font-size: var(--cv-size-title);
+  font-weight: 800;
+  color: var(--cv-primary);
+}
+
+.cv-modern .cv-title {
+  font-size: 1.25em;
+  color: #475569;
+}
+
+.cv-modern .cv-contact-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  background-color: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 0.9em;
+  border: 1px solid #e2e8f0;
+}
+
+.cv-modern .cv-body-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 20px;
+}
+
+.cv-modern .cv-sidebar {
+  border-left: 1px solid #e2e8f0;
+  padding-left: 16px;
+}
+
+/* ==========================================
+   3. PLANTILLA: CLÁSICA (CENTRADAS)
+   ========================================== */
+.cv-classic {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.cv-classic .cv-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cv-classic .cv-name {
+  font-size: var(--cv-size-title);
+  font-weight: 700;
+  font-family: 'Lora', Georgia, serif;
+  margin-bottom: 2px;
+}
+
+.cv-classic .cv-title {
+  font-size: 1.15em;
+  font-style: italic;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.cv-classic .cv-contact-inline {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.9em;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 6px 0;
+  margin-bottom: 18px;
+}
+
+.cv-classic .cv-section-title {
+  border-bottom: 1px solid #0f172a;
+  color: #0f172a !important;
+  font-family: 'Lora', Georgia, serif;
+  text-transform: capitalize;
+}
+
+/* ==========================================
+   4. PLANTILLA: FUNCIONAL (HABILIDADES)
+   ========================================== */
+.cv-functional .cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.cv-functional .cv-name {
+  font-size: var(--cv-size-title);
+  font-weight: 800;
+}
+
+.cv-functional .cv-title {
+  font-size: 1.15em;
+  color: var(--cv-primary);
+}
+
+.cv-functional .cv-contact-block {
+  text-align: right;
+  font-size: 0.9em;
+  color: #475569;
+}
+
+.cv-functional .skills-highlight-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.cv-functional .skills-highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ==========================================
+   5. PLANTILLA: HÍBRIDA
+   ========================================== */
+.cv-hybrid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 20px;
+}
+
+.cv-hybrid .cv-sidebar {
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cv-hybrid .cv-avatar-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.cv-hybrid .cv-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cv-primary);
+}
+
+.cv-hybrid .cv-sidebar-contact {
+  font-size: 0.85em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cv-hybrid .cv-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-hybrid .cv-name {
+  font-size: var(--cv-size-title);
+  font-weight: 800;
+  color: var(--cv-primary);
+}
+
+.cv-hybrid .cv-title {
+  font-size: 1.25em;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+/* ==========================================
+   6. PLANTILLA: CREATIVA
+   ========================================== */
+.cv-creative {
+  padding: 0 !important; /* Manejamos márgenes especiales */
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  min-height: 842px; /* Altura A4 simulada */
+}
+
+.cv-creative .cv-sidebar {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cv-creative .cv-sidebar h2,
+.cv-creative .cv-sidebar h3,
+.cv-creative .cv-sidebar h4,
+.cv-creative .cv-sidebar .cv-section-title {
+  color: #ffffff !important;
+}
+
+.cv-creative .cv-sidebar .cv-section-title {
+  border-bottom: 1px solid #334155;
+}
+
+.cv-creative .cv-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 4px solid var(--cv-primary);
+  margin-bottom: 10px;
+}
+
+.cv-creative .cv-main {
+  padding: 30px 24px;
+}
+
+.cv-creative .cv-name {
+  font-size: var(--cv-size-title);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--cv-primary), #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cv-creative .cv-title {
+  font-size: 1.25em;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.cv-creative .cv-skill-badge {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+/* ==========================================
+   7. PLANTILLA: EUROPASS
+   ========================================== */
+.cv-europass {
+  border-top: 6px solid var(--cv-primary);
+}
+
+.cv-europass .europass-row {
+  display: grid;
+  grid-template-columns: 2.2fr 5fr;
+  gap: 24px;
+  margin-bottom: 14px;
+  align-items: top;
+}
+
+.cv-europass .europass-left {
+  text-align: right;
+  font-weight: 700;
+  color: var(--cv-primary);
+  text-transform: uppercase;
+  font-size: 0.95em;
+  letter-spacing: 0.5px;
+}
+
+.cv-europass .europass-right {
+  border-left: 1px solid #cbd5e1;
+  padding-left: 20px;
+}
+
+.cv-europass .cv-name {
+  font-size: var(--cv-size-title);
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.cv-europass .cv-avatar {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+/* ==========================================
+   8. PLANTILLA: TECNOLÓGICA (IT)
+   ========================================== */
+.cv-tech {
+  background-color: #ffffff;
+}
+
+.cv-tech .cv-header {
+  border-bottom: 2px dashed #e2e8f0;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.cv-tech .cv-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: var(--cv-size-title);
+  font-weight: 800;
+}
+
+.cv-tech .cv-title {
+  font-family: monospace;
+  font-size: 1.2em;
+  color: var(--cv-primary);
+}
+
+.cv-tech .cv-contact-inline {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.9em;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.cv-tech .cv-skill-badge {
+  background-color: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: var(--cv-primary);
+  font-weight: 600;
+}
+
+.cv-tech .tech-exp-item {
+  position: relative;
+  padding-left: 16px;
+  border-left: 2px solid var(--cv-primary);
+  margin-bottom: 16px;
+}
+
+/* ==========================================
+   9. PLANTILLA: ACADÉMICA / SIN EXP.
+   ========================================== */
+.cv-academic {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.cv-academic .cv-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.cv-academic .cv-name {
+  font-size: var(--cv-size-title);
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cv-academic .cv-contact-inline {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.cv-academic .cv-section-title {
+  font-family: 'Lora', Georgia, serif;
+  border-bottom: 1.5px solid #000000;
+  color: #000000 !important;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   10. PLANTILLA: ALTO IMPACTO (AMERICANO)
+   ========================================== */
+.cv-highimpact {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.35;
+}
+
+.cv-highimpact .cv-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.cv-highimpact .cv-name {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--cv-size-title);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.cv-highimpact .cv-contact-inline {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.cv-highimpact .cv-section-title {
+  border-bottom: 1.5px solid #000;
+  color: #000 !important;
+  font-size: 1.1em;
+  font-weight: 700;
+  margin-bottom: 6px;
+  margin-top: 12px;
+}
+
+.cv-highimpact .cv-item-title-row {
+  font-weight: 700;
+}
+
+.cv-highimpact .cv-item-subtitle-row {
+  margin-bottom: 2px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.cv-highimpact .cv-bullets-list {
+  padding-left: 10px;
+}
+
+.cv-highimpact .cv-bullets-list li {
+  margin-bottom: 2px;
+}
+
+.cv-highimpact .cv-bullets-list li::before {
+  content: "-";
+  color: black;
+  font-weight: normal;
+}
+
+
+/* ==========================================
+   ESTILOS DE WIREFRAMES (DASHBOARD/CATALOG)
+   ========================================== */
+.template-wireframe {
+  width: 100%;
+  height: 160px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dark .template-wireframe {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+.wf-line {
+  height: 4px;
+  background-color: #cbd5e1;
+  border-radius: 2px;
+}
+
+.dark .wf-line {
+  background-color: #4b5563;
+}
+
+.wf-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wf-avatar {
+  width: 24px;
+  height: 24px;
+  background-color: #cbd5e1;
+  border-radius: 50%;
+}
+
+.dark .wf-avatar {
+  background-color: #4b5563;
+}
+
+.wf-title-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wf-name {
+  width: 50%;
+  height: 6px;
+  background-color: #94a3b8;
+}
+
+.dark .wf-name {
+  background-color: #6b7280;
+}
+
+.wf-subtitle {
+  width: 30%;
+}
+
+.wf-body {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.wf-sidebar {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wf-sb-heading {
+  width: 80%;
+  background-color: #94a3b8;
+}
+
+.wf-sb-item {
+  width: 100%;
+}
+
+.wf-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wf-sec-heading {
+  width: 40%;
+  height: 6px;
+  background-color: #94a3b8;
+}
+
+.dark .wf-sec-heading {
+  background-color: #6b7280;
+}
+
+.wf-body-text {
+  width: 90%;
+}
+
+/* Personalizaciones por Wireframe */
+.wv-minimalist .wf-avatar { display: none; }
+.wv-minimalist .wf-title-group { align-items: center; }
+.wv-minimalist .wf-name { width: 40%; }
+.wv-minimalist .wf-body { flex-direction: column; }
+.wv-minimalist .wf-sidebar { display: none; }
+
+.wv-modern .wf-avatar { display: none; }
+.wv-modern .wf-name { background-color: var(--app-primary); }
+
+.wv-classic .wf-avatar { display: none; }
+.wv-classic .wf-name { width: 35%; margin: 0 auto; }
+.wv-classic .wf-title-group { align-items: center; }
+.wv-classic .wf-body { flex-direction: column; }
+.wv-classic .wf-sidebar { display: none; }
+
+.wv-functional .wf-avatar { display: none; }
+.wv-functional .wf-body { flex-direction: column; }
+.wv-functional .wf-sidebar { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+
+.wv-hybrid .wf-avatar { border-radius: 50%; }
+
+.wv-creative { background-color: #e2e8f0; }
+.dark .wv-creative { background-color: #111827; }
+.wv-creative .wf-avatar { border-radius: 4px; }
+
+.wv-europass .wf-body { gap: 12px; }
+.wv-europass .wf-sidebar { width: 30%; align-items: flex-end; }
+.wv-europass .wf-main { border-left: 1px solid #cbd5e1; padding-left: 6px; }
+.dark .wv-europass .wf-main { border-color: #4b5563; }
+
+.wv-tech .wf-avatar { display: none; }
+.wv-tech .wf-name { font-family: monospace; }
+.wv-tech .wf-main .wf-body-text { border-left: 1px solid var(--app-primary); padding-left: 4px; }
+
+.wv-academic .wf-avatar { display: none; }
+.wv-academic .wf-title-group { align-items: center; }
+.wv-academic .wf-body { flex-direction: column; }
+.wv-academic .wf-sidebar { display: none; }
+
+.wv-highimpact .wf-avatar { display: none; }
+.wv-highimpact .wf-title-group { align-items: center; }
+.wv-highimpact .wf-body { flex-direction: column; }
+.wv-highimpact .wf-sidebar { display: none; }
+.wv-highimpact .wf-name { width: 60%; }
